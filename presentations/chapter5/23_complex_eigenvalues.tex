@@ -9,7 +9,7 @@
 \begin{document}
     \begin{frame}{Review of Complex Numbers}
         Let $z\in\C$. Then we can write it as\pause\ $z = a+bi$ for $a,b\in\R$.\pause
-        
+
         We define some useful operations and properties of complex numbers.
         $z_1=a+bi, z_2=c+di$
         \begin{enumerate}
@@ -26,13 +26,13 @@
         What about division?\pause\ We can determine what $\frac{1}{z}$ needs to look like
         if we know that $z = a+bi$ for $a,b\in\R$.\pause\ See that
         \[
-            \frac{1}{z}\pause = \frac{\overline{z}}{\overline{z}z}\pause = 
+            \frac{1}{z}\pause = \frac{\overline{z}}{\overline{z}z}\pause =
             \frac{a-bi}{a^2+b^2}
         \]
     \end{frame}
     \begin{frame}{Fundamental Theorem of Algebra}
         Recall that if we have an $n^{\textnormal{th}}$ degree polynomial with real (or complex)
-        coefficients, then we have $n$ roots counting multiplicity.\pause\ 
+        coefficients, then we have $n$ roots counting multiplicity.\pause\
 
         Or in other words if $p(x)$ is given by
         \[
@@ -47,15 +47,15 @@
         Let $A=\bMat{
             0 & -1\\
             1 & 0
-        }$. The eigenvalues are going to be the roots of 
+        }$. The eigenvalues are going to be the roots of
         \[
             p(\lambda) = \lambda^2 + 1
         \]\pause
-        which has the roots $\lambda = \pm i$. 
+        which has the roots $\lambda = \pm i$.
     \end{frame}
     \begin{frame}{Complex Eigenvalues of a Real Matrix}
         \begin{theorem}
-            Let $A\in\R^{n\times n}$, then if $(\lambda,\vec{v})$ is an eigenpair of $A$ then 
+            Let $A\in\R^{n\times n}$, then if $(\lambda,\vec{v})$ is an eigenpair of $A$ then
             $(\overline{\lambda}, \overline{\vec{v}})$ is also an eigenpair!\pause\
             In other words, eigenpairs come in conjugate pairs.
         \end{theorem}
@@ -63,7 +63,7 @@
         \begin{proof}
             Let $(\lambda,\vec{v})$ be an eigenpair of $A\in\R^{n\times n}$
             \[
-                A\overline{\vec{v}}\pause = \overline{A\vec{v}}\pause = 
+                A\overline{\vec{v}}\pause = \overline{A\vec{v}}\pause =
                 \overline{\lambda\vec{v}}\pause = \overline{\lambda}\overline{\vec{v}}
             \]
         \end{proof}
@@ -97,11 +97,11 @@
         Why do we care? Well, do we notice about $A$ and how it relates to it's eigenvalues?
         \[
             A = \bMat{
-                a & -b\\
-                b & a
+                a & b\\
+                -b & a
             } \qquad \lambda=a\pm bi
         \]\pause
-        We can write it as 
+        We can write it as
         \[
             A = \bMat{
                 \Re{\lambda} & \Im{\lambda}\\
@@ -158,7 +158,7 @@
                 0 & 0
             }
         \]\pause
-        So, we have that 
+        So, we have that
         \[
             \vec{v} = \bMat{
                 \frac{1}{2} + \frac{1}{2}i\\
@@ -171,7 +171,7 @@
                 0
             }i
         \]\pause
-        Meaning, 
+        Meaning,
         \[
             C = \bMat{
                 \frac{1}{2} & \frac{1}{2}\\
@@ -225,19 +225,19 @@
     \end{frame}
     \begin{frame}{A Special Similarity Transformation for Complex Eigenvalues}
         \small
-        We can extend our Rotation-Scaling theorem to larger matrices! This is called the 
+        We can extend our Rotation-Scaling theorem to larger matrices! This is called the
         \rText{Block Diagonalization}
         \begin{theorem}
             Let $A\in\R^{n\times n}$ suppose that for each eigenvalue (real or complex!) the algebraic
             and geometric multiplicities are equal, then $A=CBC^{-1}$ where $B,C$ are as follows.\pause
             \begin{itemize}
-                \pause\item $B$ is \bText{block diagonal} with $1\times 1$ blocks for real 
+                \pause\item $B$ is \bText{block diagonal} with $1\times 1$ blocks for real
                     eigenvalues and $2\times 2$ blocks for complex eigenvalues.
                 \pause\item The columns of $C$ form a bases for the eigenspaces for the real
                     eigenvectors or pairs $(\Re{\vec{v}}, \Im{\vec{v}})$.
             \end{itemize}
         \end{theorem}\pause
-        In other words, if we are in $\R^{3\times 3}$, and have $\lambda_1\in\C,\lambda_2\in\R$ as 
+        In other words, if we are in $\R^{3\times 3}$, and have $\lambda_1\in\C,\lambda_2\in\R$ as
         two eigenvalues ($\lambda_1\not\in\C$) of $A$, with $\vec{v}_1$ and $\vec{v}_2$ as their
         corresponding eigenvectors\pause, we get
         \[
@@ -259,12 +259,12 @@
             0 &-1 &  1
         },
     \]
-    which has characteristic polynomial 
+    which has characteristic polynomial
     $p(\lambda) = \lambda^3 - 4\lambda^2 + 6\lambda - 4$. Find a matrix $B$ such that
     \[
         A = CBC^{-1}
     \]
-    where $C$ is 
+    where $C$ is
     \[
         C = \bMat{
             0 & 1 & 1\\
@@ -275,8 +275,8 @@
     \end{frame}
     \begin{frame}{Complex Eigenvalues of a Real Matrix Practice $3\times 3$ Solution Part 1}
         \small
-        First, we need to find the roots of $p(\lambda)$. By plugging in the values of 
-        $\pm1,\pm2,\pm4$ we will find that $\lambda=2$ is an eigenvalue. 
+        First, we need to find the roots of $p(\lambda)$. By plugging in the values of
+        $\pm1,\pm2,\pm4$ we will find that $\lambda=2$ is an eigenvalue.
 
         \vspace{10pt}
         Next we would divide out the
