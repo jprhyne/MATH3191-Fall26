@@ -1,0 +1,130 @@
+\documentclass[12pt,addpoints,answers]{exam}
+
+\usepackage{myStyle}
+
+\title{MATH 3191-001 Fall 2026 Exam 2}
+\newcommand{\bCoord}[2]{\left[#1\right]_{#2}}
+\newcommand{\Cb}{\mathcal{C}}
+\renewcommand{\P}[1]{\mathcal{P}_{#1}\left(\mathbb{R}\right)}
+\renewcommand{\B}{\mathcal{B}}
+\usepackage{listings}
+
+\date{28 October 2026}
+\author{Name: \rule{150pt}{1pt}}
+\begin{document}
+  \maketitle
+
+  \paragraph{Instructions:}
+
+    Write your name on the paper and show all work that leads to your answers. Answers
+    without work will not be given credit, so you MUST justify your answer. You
+    have 1 hour and 15 minutes to take the exam, and there is extra scratch paper available at
+    the front of the room. If you need to use it, please label which problem you are working on and
+    turn it in with the exam, so I can look at your work if necessary.
+
+    This exam has $110$ points available, but will be scored out of $105$, so a score of $\frac{110}{105}
+    \approx 104.8$ is possible.
+
+    Since I said I would give this information, the requirements for something to be an inner product
+    is for all possible choices of $\vec{u},\vec{v},\vec{w}\in V$ and $\alpha,\beta\in\R$:
+    \begin{enumerate}
+        \item $\langle \vec{v},\vec{w}\rangle = \overline{\langle \vec{w},\vec{v} \rangle}$
+        \item $\langle \alpha\vec{u}+\beta\vec{v},\vec{w} \rangle = \alpha\langle \vec{u},\vec{w}\rangle +
+            \beta\langle\vec{v},\vec{w}\rangle$
+        \item $\langle \vec{v},\vec{v}\rangle\geq 0$
+        \item $\langle \vec{v},\vec{v}\rangle = 0$ if and only if $\vec{v} = \vec{0}$
+    \end{enumerate}
+    It may also be helpful to remember that $\frac{d}{dx} \sin{x} = \cos{x}$, $\frac{d}{dx} \cos{x} = -\sin{x}$, and evaluating $\sin$ and $\cos$ can be found in the below table
+
+        \begin{center}
+        \begin{tabular}{|c|c|c|}
+            \hline
+            $x$ & $\sin{x}$ & $\cos{x}$ \\
+            \hline
+            \hline
+            \pi & 0 & -1 \\
+            \hline
+            -\pi& 0 & -1 \\
+            \hline
+        \end{tabular}
+        \end{center}
+    \vfill
+    \begin{center}
+        \gradetable[h]
+    \end{center}
+    \newpage
+    \begin{questions}
+        \section*{Short Answer Section}
+        \question[20] Let $V$ be a vector space with real scalars ($\mathbb{F}=\R$) such that $\dim{V}=m$, and
+            $A\in\R^{m\times n}$ be a matrix of coordinate vectors in some basis $\mathcal{S}$
+            such that $m > n$. Argue why $\nullS{A}$ is a subspace of $\R^{n}$.
+
+            To be explicit, I want you to (1) demonstrate that elements of $\nullS{A}$ have $n$ elements,
+            and (2) that the elements of $\nullS{A}$ satisfy the requirements to be a vector subspace
+            of $\R^n$.
+        \vfill
+        \question[20] Let $A\in\R^{n\times n}$. Argue why, from the definition of eigenpairs of a
+            matrix, the eigenvalues can be computed as the roots of $\det{A-\lambda I}$.
+        \vfill
+        \newpage
+        \section*{Computational Questions}
+        \question[20]
+            Let $V=\set{\alpha\sin{x} + \beta\cos{x} + ce^x}{a,b,c\in\R}$ and $F=\R$ be a
+            vector space with standard basis $\mathcal{S}=\setBasic{\sin{x}, \cos{x}, e^x}$
+            \footnote{$e$ is the natural number is this problem. This space can be used to
+            model simple dynamical systems}.
+            Prove or disprove that\newline
+            $\mathcal{B} = \setBasic{\sin{x} + \cos{x}, 2\cos{x} + e^x, 3\sin{x} + 2e^x }$ is a basis of $V$\footnote{This could be
+            thought of in the perspective of ``demonstrate that these 3 functions could describe all
+            possible behaviors in this system''}
+            \vfill
+            \newpage
+        \question[20]
+            Let $A\in\R^{3\times 3}$ be given below
+            \[
+                A = \bMat{
+                    2 & -1 & 1 \\
+                    1 & 2 & -1 \\
+                    0 & 0 & 3
+                }
+            \]
+            Compute the block diagonalization of $A$. IE compute a matrix $C$ and $B$ such that
+
+            \begin{enumerate}
+                \item $C$ is invertible
+                    \vspace{-1em}
+                \item $B$ is block diagonal
+                    $\left(\text{of the form }\bMat{a & b & 0 \\ -b & a & 0 \\ 0 & 0 & c}\right)$
+                    \vspace{-1.25em}
+                \item $A = CBC^{-1}$
+            \end{enumerate}
+
+            \emph{Note: } If you would like you can also diagonalize in complex arithmetic but that
+            is harder!
+            \vfill
+            \newpage
+        \section*{Challenge Question}
+        \question (25 points total)
+        Let $V=\Span{1,\cos{x},\sin{x}}$ be a vector space with real scalars. Then define the function
+        \[
+            \langle f,g \rangle = \int_{-\pi}^\pi f(x)g(x)dx
+        \]
+        \begin{parts}
+            \part[15] Prove that this function is an inner product (IE it satisfies all our requirements).
+        \emph{Hint:} You should use the calculus result that the integral computes the area between
+        the curve and the x-axis (and think about if in this case $f^2$ can go under the x-axis!).
+            \part[10] Determine if the vectors $f(x) = 1$ and $g(x) = \cos{x} - \frac{1}{2\pi + 1}$
+            are orthogonal to each other.
+        \end{parts}
+        \newpage
+        \section*{Bonus Question}
+    \question[5] Answer one of the following questions for 5 points. You may answer both, but I will
+    only give you points for one!
+    \begin{enumerate}
+        \item Define the slang term ``cat’s pajamas'' particularly in the context of:
+            ``This thing is the cat’s pajamas.''
+        \item Draw a picture of an animal in formal wear (suit, dress, something else from a different culture,
+            or even a fictional formal wear)
+    \end{enumerate}
+    \end{questions}
+\end{document}
