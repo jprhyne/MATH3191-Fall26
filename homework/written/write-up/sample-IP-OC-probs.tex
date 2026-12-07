@@ -1,0 +1,150 @@
+\documentclass[noanswers]{exam}
+\usepackage{mystyle}
+
+\let\oldTr\trace
+
+\renewcommand{\trace}[1]{\oldTr\left(#1\right)}
+\newcommand{\studentvfill}{%
+    \ifprintanswers\else\vfill\fi
+}
+
+
+\begin{document}
+    This document holds a sample question on Demonstrating something is an inner product and on finding
+    an orthogonal complement. This assignment would have been a homework (for context on level of difficulty)
+    but I fell behind and didn't get it made in time. My suggestion is to try it first without looking
+    at the answer then comparing your solution to mine.
+
+
+    For the first two questions, we will use the same vector space defined just below
+
+    \[
+        V = \set{A\in\R^{2\times 2}}{A = A^\top}\qquad\qquad \mathbb{F} = \R
+    \]
+    This is the vector space whose vectors are real $2$ by $2$ symmetric matrices and scalars
+    are real numbers.
+    \begin{questions}
+        \question Let
+        $f(A,B) = \trace{A} + \trace{B}$. Prove or disprove that $f$ is an inner product over $V$
+
+        \begin{solution}
+            Recall that the trace of a matrix only cares about the diagonals. This means that the
+            trace of a non-zero matrix can be 0. See that
+
+            \[
+                A = \bMat{0 & 1 \\ 1 & 0} \neq 0_{2\times 2}
+            \]
+            but
+            \[
+                f(A,A) = 2\trace{A} = 0.
+            \]
+            The property of inner products that we can not satisfy with this function is
+            \[
+                \langle\vec{x},\vec{x}\rangle = 0\text{ iff } \vec{x} = \vec{0}
+            \]
+        \end{solution}
+        \studentvfill
+        \question Define the function $g(A,B) = \trace{AB}$. Prove or disprove that $g$ is
+        an inner product over $V$.
+        \begin{solution}
+            This actually is one! So we will go through proving all the 4 requirements on the slides
+            are true. To make the rest of this write-up a little cleaner, let's define all our elements
+            that we will use: Let $A,B,C\in V$ and $\alpha,\beta\in\R$. Also consider $A,B,C$ as
+            \[
+                A = \bMat{a_1 & a_2 \\ a_2 & a_3},\,
+                B = \bMat{b_1 & b_2 \\ b_2 & b_3},\,
+                C = \bMat{c_1 & c_2 \\ c_2 & c_3}
+            \]
+
+            \begin{enumerate}
+                \item We first show that $g(A,B) = \overline{g(B,A)}$. Note: since everything here
+                    is real, we get the conjugate part for free!)
+
+                    See that
+                    \[
+                        AB = \bMat{
+                            a_1b_1 + a_2b_2 & a_1b_2 + a_2b_3 \\
+                            a_2b_1 + a_3b_2 & a_2b_2 + a_3b_3
+                        }
+                        BA = \bMat{
+                            b_1a_1 + b_2a_2 & b_1a_2 + b_2a_3 \\
+                            b_2a_1 + b_3a_2 & b_2a_2 + b_3a_3
+                        }
+                    \]
+
+                    This means that $g(A,B) = \trace{AB} = \trace{BA} = g(B,A)$
+
+                \item Now, we show that $g$ is linear in the first term. In other words, we are
+                    showing that $g(\alpha A + \beta B,C) = \alpha g(A,C) + \beta g(B,C)$.
+
+                    See that from the properties of the trace we discussed in class:
+
+                    \begin{eqnarray*}
+                        g(\alpha A + \beta B,C) &=& \trace{(\alpha A+\beta B)C} \\
+                        &=& \trace{\alpha AC + \beta BC} \\
+                        &=& \alpha\trace{AC} + \beta\trace{BC} \\
+                        &=& \alpha g(A,C) + \beta g(B,C)
+                    \end{eqnarray*}
+
+                \item We show that $g(A,A) \geq 0$ for all $A$.
+
+                    Let $A\in V$. Then we have:
+                    \[
+                        g(A,A) = \trace{A^2} = \trace{\bMat{
+                            a_1^2 + a_2^2 & a_1a_2 + a_2a_3 \\
+                            a_1a_2 + a_2a_3 & a_2^2 + a_3^2
+                        }} = a_1^2 + 2a_2^2 + a_3^2
+                    \]
+
+                    Since all the elements of $A$ are real numbers, then we have
+                    \[
+                        a_k^2 \geq 0
+                    \]
+                    for $k=1,2,3$ thus we know
+                    \[
+                        g(A,A) \geq 0
+                    \]
+                    regardless of what $A$ looks like.
+
+                \item Finally, we argue that $g(A,A) = 0$ iff $A = 0_{2\times 2}$
+
+                    From the previous solution, we know that
+                    $g(A,A) = a_1^2 + 2a_2^2 + a_3^2$ and $a_k^2 \geq 0$ for $k=1,2,3$.
+
+                    Since the only way for $g(A,A)=0$ is that $a_1=0,a_2=0,a_3=0$. We can then conclude
+                    that $A$ would have to be
+                    \[
+                        A = \bMat{0&0\\0&0} = 0_{2\times 2}
+                    \]
+            \end{enumerate}
+        \end{solution}
+        \studentvfill
+        \newpage
+        \question Find a basis of the orthogonal complement of $W$ where $W = \Span{\bMat{1\\0\\2},\bMat{2\\1\\5}}$
+        \begin{solution}
+            We need only find a basis of the nullspace of
+
+            \[
+                A^\top = \bMat{
+                    1 & 0 & 2 \\
+                    2 & 1 & 5
+                }
+            \]
+
+            \[
+                \bMat{
+                    1 & 0 & 2 \\
+                    2 & 1 & 5
+                }\xrightarrow{R_2\gets R_2 - 2R_1}\bMat{
+                    1 & 0 & 2 \\
+                    0 & 1 & 1
+                }
+            \]
+
+            This means that a basis of the orthogonal complement is
+            \[
+                \bMat{ -2 \\ -1 \\ 1 }
+            \]
+        \end{solution}
+    \end{questions}
+\end{document}

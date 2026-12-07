@@ -1,6 +1,11 @@
-\documentclass{exam}
+\documentclass[answers]{exam}
 \usepackage{mystyle}
 \usepackage{placeins}
+
+\newcommand{\mcN}{\mathcal{N}}
+\newcommand{\mcL}{\mathcal{L}}
+\newcommand{\mcS}{\mathcal{S}}
+\newcommand{\Pm}[2]{P\left(#1\right)_{#2}}
 
 \title{MATH 3191 Written Homework 5\\\rule{30pt}{1pt}/20 points}
 \author{Name: \rule{150pt}{1pt}}
@@ -42,22 +47,125 @@ Show all work that leads to your answers. I will be providing feedback on the wo
         The Newton basis for the above interpolation points are given by:
 
         \[
-            \mathcal{N} = \setBasic{1, t+2, t^2 +3t + 2}
+            \mcN = \setBasic{1, t+2, t^2 +3t + 2}
         \]
 
         Similarly, the Lagrange basis is given by:
 
         \[
-            \mathcal{L} = \setBasic{\frac{5}{3}\left(t^2-1\right), -t^2-t+2, \frac{7}{6}\left(t^2+3t+2\right)}
+            \mcL = \setBasic{\frac{5}{3}\left(t^2-1\right), -t^2-t+2, \frac{7}{6}\left(t^2+3t+2\right)}
         \]
 
-        Demonstrate that both of these sets $\mathcal{N}$ and $\mathcal{L}$ are actually bases of
+        Demonstrate that both of these sets $\mcN$ and $\mcL$ are actually bases of
         $\mathcal{P}_2(\mathbb{R})$
-        \vfill
-        \newpage
+        \begin{solution}
+            The easiest way to do this problem is to compute the coordinate vectors for
+            $\mcN$ and $\mathcal{P}$ with respect to the standard basis: IE compute
+            $\Pm{\mcN}{\mcS}$ and $\Pm{\mcL}{\mcS}$, which get get as below
+            \begin{eqnarray*}
+                \Pm{\mcN}{\mcS} &=& \bMat{
+                1 & 2 & 2 \\
+                0 & 1 & 3 \\
+                0 & 0 & 1
+            } \\
+                \Pm{\mcL}{\mcS} &=& \bMat{
+                    -\frac{5}{3} & 2 & \frac{7}{3} \\
+                    0 & -1 & \frac{7}{2} \\
+                    \frac{5}{3} & -1 & \frac{7}{6}
+                }
+            \end{eqnarray*}
+            Recall that each column of these matrices represent the vectors in our original sets $\mcN$ and $\mcL$. This means if we show that each of these matrices have 3 pivots, we are done!
+
+            For $\Pm{\mcN}{\mcS}$, we are already in row echelon form, and has 3 pivots. Thus,
+            $\mcN$ is a basis of $\mathcal{P}_2(\R)$.
+
+            All that is left is to row-reduce $\Pm{\mcL}{\mcS}$.
+
+            \begin{eqnarray*}
+                \Pm{\mcL}{\mcS} &=& \bMat{
+                    -\frac{5}{3} & 2 & \frac{7}{3} \\
+                    0 & -1 & \frac{7}{2} \\
+                    \frac{5}{3} & -1 & \frac{7}{6}
+                } \\
+                &\xrightarrow{R_3 = R_3 + R_1}& \bMat{
+                    -\frac{5}{3} & 2 & \frac{7}{3} \\
+                    0 & -1 & \frac{7}{2} \\
+                    0 & 1 & \frac{7}{2}
+                } \\
+                &\xrightarrow{R_3 = R_3 + R_2}&\bMat{
+                    -\frac{5}{3} & 2 & \frac{7}{3} \\
+                    0 & -1 & \frac{7}{2} \\
+                    0 & 0 & 7
+                }
+            \end{eqnarray*}
+            We see that there are also 3 pivots in the row echelon form, therefor $\mcL$
+            also forms a basis of $\mathcal{P}_2(\R)$.
+        \end{solution}
         \part[10]
-        Construct $P(\mathcal{N})_\mathcal{L} = \underset{\mathcal{L}\leftarrow\mathcal{N}}{P}$
-        \vfill
+        Construct $\Pm{\mcN}{\mcL} = \underset{\mcL\leftarrow\mcN}{P}$
+        \begin{solution}
+            Recall that this means we want to do the following
+            \[
+                \aMat{c|c}{\Pm{\mcL}{\mcS} & \Pm{\mcN}{\mcS}} \xrightarrow{\text{Row Reduce}}
+                \aMat{c|c}{I & \Pm{\mcN}{\mcL}}
+            \]
+            which is accomplished by
+            \begin{eqnarray*}
+                \aMat{ccc|ccc}{
+                    -\frac{5}{3} & 2 & \frac{7}{3} & 1 & 2 & 2 \\
+                    &&&&&\\
+                    0 & -1 & \frac{7}{2}           & 0 & 1 & 3 \\
+                    &&&&&\\
+                    \frac{5}{3} & -1 & \frac{7}{6} & 0 & 0 & 1
+                }&\xrightarrow{R_3 = R_3 + R_1}&\aMat{ ccc|ccc}{
+                    -\frac{5}{3} & 2 & \frac{7}{3} & 1 & 2 & 2 \\
+                    &&&&&\\
+                    0 & -1 & \frac{7}{2}           & 0 & 1 & 3 \\
+                    &&&&&\\
+                    0 & 1 & \frac{7}{2}            & 1 & 2 & 3
+                }\\&\xrightarrow{R_3 = R_3 + R_2}&\aMat{ ccc|ccc}{
+                    -\frac{5}{3} & 2 & \frac{7}{3} & 1 & 2 & 2 \\
+                    &&&&&\\
+                    0 & -1 & \frac{7}{2}           & 0 & 1 & 3 \\
+                    &&&&&\\
+                    0 & 0 & 7                      & 1 & 3 & 6
+                }\\&\xrightarrow[R_2 = -R_2]{R_1 = -\frac{3}{5}R_1}&\aMat{ccc|ccc}{
+                    1 & -\frac{6}{5} & -\frac{7}{5} & -\frac{3}{5}  & -\frac{6}{5}  & -\frac{6}{5} \\
+                    &&&&&\\
+                    0 & 1 & -\frac{7}{2}            & 0             & -1            & -3 \\
+                    &&&&&\\
+                    0 & 0 & 7                      & 1              & 3             & 6
+                }\\ &\xrightarrow{R_3 = \frac{1}{7}R_3}&\aMat{ccc|ccc}{
+                    1 & -\frac{6}{5} & -\frac{7}{5} & -\frac{3}{5}  & -\frac{6}{5}  & -\frac{6}{5} \\
+                    &&&&&\\
+                    0 & 1 & -\frac{7}{2}            & 0             & -1            & -3 \\
+                    &&&&&\\
+                    0 & 0 & 1                      & \frac{1}{7}    & \frac{3}{7}   & \frac{6}{7}
+                }\\ &\xrightarrow[R_2=R_2 + \frac{7}{2}R_3]{R_1=R_1+\frac{7}{5}R_1}&\aMat{ccc|ccc}{
+                    1 & -\frac{6}{5} & 0    & -\frac{2}{5}  & -\frac{3}{5}  & 0 \\
+                    &&&&&\\
+                    0 & 1 & 0               & \frac{1}{2}   & \frac{1}{2}   & 0 \\
+                    &&&&&\\
+                    0 & 0 & 1               & \frac{1}{7}    & \frac{3}{7}   & \frac{6}{7}
+                }\\ &\xrightarrow{R_1 = R_1 + \frac{6}{5}R_2}&\aMat{ccc|ccc}{
+                    1 & 0 & 0               & \frac{1}{5}   & 0             & 0 \\
+                    &&&&&\\
+                    0 & 1 & 0               & \frac{1}{2}   & \frac{1}{2}   & 0 \\
+                    &&&&&\\
+                    0 & 0 & 1               & \frac{1}{7}   & \frac{3}{7}   & \frac{6}{7}
+                }
+            \end{eqnarray*}
+            This means our answer is just
+
+            \[
+                \bMat{\frac{1}{5}   & 0             & 0 \\
+                \\
+                      \frac{1}{2}   & \frac{1}{2}   & 0 \\
+                \\
+                      \frac{1}{7}   & \frac{3}{7}   & \frac{6}{7}
+                }
+            \]
+        \end{solution}
     \end{parts}
 \end{questions}
 \end{document}
