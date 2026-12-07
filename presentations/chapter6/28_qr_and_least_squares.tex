@@ -5,6 +5,8 @@
 \newcommand{\B}{\mathcal{B}}
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[2]{\left\|#1\right\|_#2}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
 % Date gives the title of the lecture
 \date{QR and Least Squares Problems}
 
@@ -21,7 +23,7 @@
         \end{defn}
         \pause
         \begin{theorem}
-            Let $\setBasic{\vec{q}_1,\dots,\vec{q}_n}$ be an orthonormal basis of $\R^n$. Then, 
+            Let $\setBasic{\vec{q}_1,\dots,\vec{q}_n}$ be an orthonormal basis of $\R^n$. Then,
             the $\B$ coordinates for a vector $\vec{x}\in\R^n$ are given by
             \[
                 \bCoord{\vec{x}}{\B} = \bMat{\vec{q}_1^\top\vec{x} & \dots & \vec{q}_n^\top\vec{x}}
@@ -69,8 +71,8 @@
             \]\pause\
             For $\ell=2,\dots, m$:
             \[
-                \vec{u}_\ell = \vec{v}_\ell - \ip{\vec{v}_\ell}{\vec{q}_{1}}\vec{q}_1 - \cdots - 
-                \ip{\vec{v}_\ell}{\vec{q}_{\ell-1}}\vec{q}_{\ell-1}\pause\qquad 
+                \vec{u}_\ell = \vec{v}_\ell - \ip{\vec{v}_\ell}{\vec{q}_{1}}\vec{q}_1 - \cdots -
+                \ip{\vec{v}_\ell}{\vec{q}_{\ell-1}}\vec{q}_{\ell-1}\pause\qquad
                 \vec{q}_\ell = \frac{\vec{u}_\ell}{\norm{\vec{u}_\ell}{2}}
             \]\pause
         \end{defn}
@@ -218,7 +220,7 @@
         \[
             A\vec{x} = \vec{b}
         \]\pause
-        We could give up, but that's no fun!\pause\ Instead, we want to get as close as possible. One 
+        We could give up, but that's no fun!\pause\ Instead, we want to get as close as possible. One
         way of saying this is pick an answer such that
         \[
             \norm{A\vec{x}-\vec{b}}{2}
